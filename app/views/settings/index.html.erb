@@ -81,6 +81,21 @@
     </a>
   </div>
 
+  <!-- ── TEMA ── -->
+  <p class="settings-label">Aparência</p>
+  <label class="settings-nav-card settings-theme" for="theme-switch" data-controller="theme">
+    <span class="settings-nav-card__icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </span>
+    <span class="settings-nav-card__body">
+      <span class="settings-theme__head">
+        <span class="settings-nav-card__title settings-theme__title">Tema escuro</span>
+        <input type="checkbox" id="theme-switch" class="theme-switch" role="switch"
+               data-theme-target="switch" data-action="change->theme#toggle">
+      </span>
+    </span>
+  </label>
+
   <!-- ── PERSONALIZAÇÃO ── -->
   <p class="settings-label">Personalização da academia</p>
   <div class="settings-card">

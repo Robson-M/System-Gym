@@ -19,7 +19,7 @@ Botões Formulario aluno
     padding: 8px 14px; 
     font-size: 13px; 
     color: var(--color-danger); 
-    border-color: rgba(229, 62, 62, 0.3); 
+    border-color: var(--color-danger-bdr); 
     background-color: var(--color-danger-bg);
 }
 
@@ -150,7 +150,7 @@ FORM CARD
     -webkit-appearance: none;
 }
 
-.form-input::placeholder { color: #94a3b8; }
+.form-input::placeholder { color: var(--color-placeholder); }
 
 .form-input:focus,
 .form-select:focus {
@@ -225,7 +225,7 @@ FORM CARD
     justify-content: flex-end;
     gap: 12px;
     padding: 20px 32px;
-    background-color: #fafbfc;
+    background-color: var(--color-surface-alt);
     border-top: 1px solid var(--color-border);
 }
 

@@ -35,5 +35,5 @@
 
 .btn-exit {
     color: var(--color-danger); 
-    border-color: rgba(229,62,62,0.3);
+    border-color: var(--color-danger-bdr);
 }

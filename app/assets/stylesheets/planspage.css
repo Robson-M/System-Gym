@@ -72,7 +72,7 @@
 }
 
 .plan-preview__status {
-    color: #00a389;
+    color: var(--color-active);
 }
 
 .plan-preview__empty {

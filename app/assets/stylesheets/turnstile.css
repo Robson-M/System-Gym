@@ -48,7 +48,7 @@ PAGE CATRACA
 .btn-danger-soft {
     color: var(--color-danger);
     background-color: var(--color-danger-bg);
-    border-color: rgba(229, 62, 62, 0.3);
+    border-color: var(--color-danger-bdr);
 }
 
 .btn-danger-soft:hover {
