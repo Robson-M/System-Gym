@@ -2,7 +2,6 @@ class StudentsController < ApplicationController
     before_action :set_student, only: [ :show, :edit, :update, :destroy ]
 
     def index
-        @students = Student.all
         @students = Student.includes(:plan, :payments).order(:name_student)
         @students = @students.where("name_student ILIKE ?", "%#{params[:q]}%") if params[:q].present?
     end
@@ -18,16 +17,7 @@ class StudentsController < ApplicationController
     def create
         @student = Student.new(student_params)
 
-        if @student.save
-            @student.payments.create!(
-                plan_id: @student.plan_id,
-                amount: @student.plan.price,
-                payment_method: params[:payment_method],
-                paid_at: Date.today,
-                due_date: Date.today + @student.plan.duration_days.days,
-                status: "paid"
-            )
-            @student.refresh_status!
+        if save_student_with_first_payment
             redirect_to @student, notice: "Aluno cadastrado com sucesso!"
         else
             @plans = Plan.all
@@ -57,6 +47,24 @@ class StudentsController < ApplicationController
 
     def set_student
         @student = Student.find(params[:id])
+    end
+
+    def save_student_with_first_payment
+        Student.transaction do
+            @student.save!
+            @student.payments.create!(
+                plan_id: @student.plan_id,
+                amount: @student.plan.price,
+                payment_method: params[:payment_method],
+                paid_at: Date.today,
+                due_date: Date.today + @student.plan.duration_days.days,
+                status: true
+            )
+            @student.refresh_status!
+        end
+        true
+    rescue ActiveRecord::RecordInvalid
+        false
     end
 
     def student_params

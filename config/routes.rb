@@ -11,10 +11,10 @@ Rails.application.routes.draw do
   resources :settings, only: [ :index ]
   resources :turnstiles, only: [ :index ]
   resources :statistics, only: [ :index ]
-  resources :plans
+  resources :plans, except: [ :show ]
   resources :gyms, only: [ :update ]
 
   resources :students do
-    resources :payments, only: [ :index, :new, :create, :destroy ]
+    resources :payments, only: [ :index, :create, :destroy ]
   end
 end

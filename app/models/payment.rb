@@ -12,7 +12,7 @@ class Payment < ApplicationRecord
 
     def due_date_active
         return "Pendente" unless last_payment&.due_date
-        last_payment.due_date > Date.today ? "Ativo" : "Pendente"
+        last_payment.due_date >= Date.today ? "Ativo" : "Pendente"
     end
 
     def days_until_expiration

@@ -2,14 +2,10 @@ class PaymentsController < ApplicationController
     before_action :set_payment, only: [ :create, :destroy ]
 
     def index
-        @payments = Payment.all
         @student = Student.find(params[:student_id])
         @payments = @student.payments.order(paid_at: :desc)
         @payment = @student.payments.build
         @plans = Plan.all
-    end
-
-    def new
     end
 
     def create
