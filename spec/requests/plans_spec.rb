@@ -69,6 +69,19 @@ RSpec.describe "Planos", type: :request do
     expect(response).to redirect_to(plans_path)
   end
 
+  it "não remove um plano que tem alunos" do
+    create(:student, plan: plan)
+
+    expect { delete plan_path(plan) }.not_to change(Plan, :count)
+
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.body).to include("Desative-o em vez de excluir")
+  end
+
+  it "mostra 180 dias como Semestral" do
+    expect(build(:plan, duration_days: 180).formatted_duration).to eq("Semestral")
+  end
+
   it "não tem mais a página de detalhes (show)" do
     expect { Rails.application.routes.recognize_path("/plans/#{plan.id}", method: :get) }
       .to raise_error(ActionController::RoutingError)

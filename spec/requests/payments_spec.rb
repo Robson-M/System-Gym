@@ -14,7 +14,7 @@ RSpec.describe "Pagamentos", type: :request do
   end
 
   it "lista os pagamentos do aluno" do
-    payment_due_on(Date.today + 10)
+    payment_due_on(Date.current + 10)
 
     get student_payments_path(student)
 
@@ -22,7 +22,7 @@ RSpec.describe "Pagamentos", type: :request do
   end
 
   it "registra um pagamento quando o anterior já venceu" do
-    payment_due_on(Date.today - 1)
+    payment_due_on(Date.current - 1)
 
     expect {
       post student_payments_path(student), params: { payment: { plan_id: plan.id, payment_method: "Dinheiro" } }
@@ -32,7 +32,7 @@ RSpec.describe "Pagamentos", type: :request do
 
     new_payment = student.payments.order(:created_at).last
     expect(new_payment.amount).to eq(100)
-    expect(new_payment.due_date).to eq(Date.today + 30)
+    expect(new_payment.due_date).to eq(Date.current + 30)
     expect(new_payment.name_plan_payment).to eq("Mensal")
   end
 
@@ -43,7 +43,7 @@ RSpec.describe "Pagamentos", type: :request do
   end
 
   it "não registra pagamento enquanto o plano ainda está ativo" do
-    payment_due_on(Date.today + 5)
+    payment_due_on(Date.current + 5)
 
     expect {
       post student_payments_path(student), params: { payment: { plan_id: plan.id, payment_method: "Pix" } }
@@ -61,7 +61,7 @@ RSpec.describe "Pagamentos", type: :request do
   end
 
   it "exclui um pagamento" do
-    payment = payment_due_on(Date.today + 5)
+    payment = payment_due_on(Date.current + 5)
 
     expect { delete student_payment_path(student, payment) }.to change(Payment, :count).by(-1)
 
@@ -70,7 +70,7 @@ RSpec.describe "Pagamentos", type: :request do
 
   describe "regra de aluno ativo (mesma em todo o sistema)" do
     it "no dia do vencimento o aluno ainda está ativo" do
-      payment = payment_due_on(Date.today)
+      payment = payment_due_on(Date.current)
       student.refresh_status!
 
       expect(payment.due_date_active).to eq("Ativo")
@@ -78,7 +78,7 @@ RSpec.describe "Pagamentos", type: :request do
     end
 
     it "um dia depois do vencimento o aluno fica pendente" do
-      payment = payment_due_on(Date.today - 1)
+      payment = payment_due_on(Date.current - 1)
       student.refresh_status!
 
       expect(payment.due_date_active).to eq("Pendente")

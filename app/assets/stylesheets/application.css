@@ -36,7 +36,6 @@
     --color-error-text:   #721c24;
     --color-error-bg:     #f8d7da;
     --color-error-bdr:    #f5c6cb;
-    --color-success-text: #155724;
     --color-success-bg:   #d4edda;
     --color-success-bdr:  #c3e6cb;
 
@@ -95,7 +94,6 @@ TEMA ESCURO
     --color-error-text:   #e1868f;
     --color-error-bg:     #430c11;
     --color-error-bdr:    #68121b;
-    --color-success-text: #99e6ab;
     --color-success-bg:   #1a3e29;
     --color-success-bdr:  #255a32;
 }
@@ -1379,17 +1377,6 @@ Avisos de Erros
 .error {
     margin-left: 25px;
 }
-
-.success {
-    background-color: var(--color-success-bg); 
-    color: var(--color-success-text); 
-    border: 1px solid var(--color-success-bdr); 
-    padding: 12px 16px; 
-    border-radius: 6px; 
-    margin-bottom: 16px;
-}
-
-
 
 .margin-top_20 {
     margin-top: 20px;

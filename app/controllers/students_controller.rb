@@ -56,8 +56,8 @@ class StudentsController < ApplicationController
                 plan_id: @student.plan_id,
                 amount: @student.plan.price,
                 payment_method: params[:payment_method],
-                paid_at: Date.today,
-                due_date: Date.today + @student.plan.duration_days.days,
+                paid_at: Date.current,
+                due_date: Date.current + @student.plan.duration_days.days,
                 status: true
             )
             @student.refresh_status!

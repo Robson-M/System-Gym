@@ -31,8 +31,13 @@ class PlansController < ApplicationController
     end
 
     def destroy
-        @plan.destroy
-        redirect_to plans_path, alert: "!!!!Plano removido!!!!"
+        if @plan.destroy
+            redirect_to plans_path, notice: "Plano removido."
+        else
+            @plan.errors.clear
+            @plan.errors.add(:base, "Este plano tem alunos ou pagamentos. Desative-o em vez de excluir.")
+            render :edit, status: :unprocessable_entity
+        end
     end
 
     private

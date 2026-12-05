@@ -63,7 +63,7 @@ RSpec.describe "Alunos", type: :request do
       expect(student.status).to be(true)
       expect(payment.amount).to eq(100)
       expect(payment.payment_method).to eq("Pix")
-      expect(payment.due_date).to eq(Date.today + 30)
+      expect(payment.due_date).to eq(Date.current + 30)
     end
 
     it "não cria nada se o aluno for inválido" do

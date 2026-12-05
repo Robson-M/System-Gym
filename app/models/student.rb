@@ -13,7 +13,7 @@ class Student < ApplicationRecord
         last_payment = payments.order(due_date: :desc).first
         return unless last_payment
 
-        update(status: last_payment.due_date >= Date.today)
+        update(status: last_payment.due_date >= Date.current)
     end
 
     def status_student

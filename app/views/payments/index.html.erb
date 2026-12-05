@@ -87,7 +87,7 @@
 
   <!-- Mensagem -->
   <% if @payment.errors.any? %>
-      <div class="success">
+      <div class="form-errors">
         <% @payment.errors.full_messages.each do |msg| %>
             <p><storng>•</strong> <%= msg %></p>
         <% end %>
