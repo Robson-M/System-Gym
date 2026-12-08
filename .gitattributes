@@ -2,6 +2,7 @@
 
 public/** linguist-vendored
 docs/** linguist-documentation
+app/views/** linguist-detectable=false
 
 # Mark the database schema as having been generated.
 db/schema.rb linguist-generated
