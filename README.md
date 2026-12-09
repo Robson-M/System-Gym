@@ -86,6 +86,6 @@ docker compose exec app bundle exec rspec
 
 **Robson Mesquita**
 
-- LinkedIn: [linkedin.com/in/robson-mesquita-45ab00358](https://www.linkedin.com/in/robson-mesquita-45ab00358/)
+- LinkedIn: [linkedin.com/in/robson-mesquita-45ab00358](https://www.linkedin.com/in/robson-mesquita-santos/)
 - GitHub: [github.com/Robson-M](https://github.com/Robson-M)
 - E-mail: [Robsonmes11@gmail.com](mailto:Robsonmes11@gmail.com)
