@@ -4,7 +4,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby "~> 3.4"
 
 gem "rails", "~> 8.0"
-gem "pg", "~> 1.1"          # adapter PostgreSQL
+gem "pg", "~> 1.7"          # adapter PostgreSQL
 gem "puma", ">= 5.0"        # servidor web
 gem "bootsnap", require: false  # inicialização mais rápida
 
